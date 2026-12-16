@@ -25,6 +25,7 @@ The method I originally followed:
 
 ### Continuing manually:
 **Disclaimer: I did not do this manually, but I figure this might be useful to someone**
+
 According to the instructions, you can connect your iPhone to your computer, and access the logs at either `~/Library/Logs/CrashReporter/MobileDevice/[Your_Device_Name]/` on MacOS or `C:\Users\[Your_User_Name]\AppData\Roaming\Apple Computer\Logs\CrashReporter\MobileDevice\[Your_Device_Name]\` on Windows. I tried this but did **NOT** see a folder for my device in `MobileDevice`.
 
 What worked for me was to pull the log with [`pymobiledevice3`](https://github.com/doronz88/pymobiledevice3):
