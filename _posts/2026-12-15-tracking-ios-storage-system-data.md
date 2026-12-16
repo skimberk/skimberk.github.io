@@ -79,7 +79,7 @@ For me, this last command showed that essentially all the storage was being used
 
 There were 435 copies of Google Photos' (deleted) cache using 34GB of storage. As far as I can tell, these files weren't getting deleted as Google Photos gave them immutable (`uchg`) or append-only (`uappnd`) file flags and then the kernel refused to delete them.
 
-![More details of System Data use](/assets/2026-12-15-tracking-ios-storage-system-data/11b-system-data-drilldown-legend-light@2x.png)
+![More details of System Data use](/assets/2026-12-15-tracking-ios-storage-system-data/11-system-data-drilldown-light@2x.png)
 
 It seems (based off some sniffing of iOS IPSW files, shout-out [`blacktop/ipsw`](https://github.com/blacktop/ipsw), [`blacktop/ipsw-diffs`](https://github.com/blacktop/ipsw-diffs/), [`radare2`](https://github.com/radareorg/radare2), and [`r2ghidra`](https://github.com/radareorg/r2ghidra)) that cache-deletion bug was introduced in iOS 18.4, fixed in iOS 26.1, and fixed more extensively in iOS 27.
 
