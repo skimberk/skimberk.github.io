@@ -7,9 +7,11 @@ description: "Figuring out exactly how much storage each file and folder on my i
 
 For the last year and a half, I've been having a recurring problem where my iPhone's System Data balloons from ~10GB to ~50GB. It reoccurs on a somewhat regular basis, every four months or so, and the only way I've found to get rid of the System Data is to backup my iPhone, factory reset, then restore from the backup. I have an iPhone 14 Pro and I've been somewhat stubborn in remaining on iOS 18 and not updating to iOS 26/27.
 
+![iOS screenshot vs more detailed view of System Data](/assets/2026-12-15-tracking-ios-storage-system-data/phone-storage-combined-cropped.jpg)
+
 I've always wanted to know what was using all this storage in System Data, and I've finally figured out how! You just need to install an iOS developer logging profile, run it, and it'll tell you exactly how much storage every file on your iPhone is using (including ones in System Data!)
 
-**LLM Writing Disclaimer: I did not use LLMs to write this. I did use LLMs to research/write code/etc. For what it's worth, LLMs kept telling me, quite convincingly, that it wasn't possible to figure out what was in my System Data! That's part of why I'm writing this post: I think it'll be helpful to have the info out there, as it seems iOS bugs that use up a bunch of System Data are somewhat common**
+**LLM Writing Disclaimer: I did not use LLMs to write this. I did use LLMs to research/write code/generate graphics/etc. For what it's worth, LLMs kept telling me, quite convincingly, that it wasn't possible to figure out what was in my System Data! That's part of why I'm writing this post: I think it'll be helpful to have the info out there, as it seems iOS bugs that use up a bunch of System Data are somewhat common**
 
 ### How to do it:
 **Edit:** I found another (maybe easier?) way to generate these logs in [this forum post](https://forums.macrumors.com/threads/system-data-overflow-bug-storage-full-with-170gb-of-undeletable-data.2473648/?post=34364881#post-34364881). I tried it and it works: I was able to generate the `FilesystemMeta` file and airdrop it to my computer.
@@ -76,6 +78,8 @@ For me, this last command showed that essentially all the storage was being used
 ### What I found
 
 There were 435 copies of Google Photos' (deleted) cache using 34GB of storage. As far as I can tell, these files weren't getting deleted as Google Photos gave them immutable (`uchg`) or append-only (`uappnd`) file flags and then the kernel refused to delete them.
+
+![More details of System Data use](/assets/2026-12-15-tracking-ios-storage-system-data/11b-system-data-drilldown-legend-light@2x.png)
 
 It seems (based off some sniffing of iOS IPSW files, shout-out [`blacktop/ipsw`](https://github.com/blacktop/ipsw), [`blacktop/ipsw-diffs`](https://github.com/blacktop/ipsw-diffs/), [`radare2`](https://github.com/radareorg/radare2), and [`r2ghidra`](https://github.com/radareorg/r2ghidra)) that cache-deletion bug was introduced in iOS 18.4, fixed in iOS 26.1, and fixed more extensively in iOS 27.
 
