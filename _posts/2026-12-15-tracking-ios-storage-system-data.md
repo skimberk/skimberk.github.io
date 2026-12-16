@@ -12,6 +12,9 @@ I've always wanted to know what was using all this storage in System Data, and I
 **LLM Writing Disclaimer: I did not use LLMs to write this. I did use LLMs to research/write code/etc. For what it's worth, LLMs kept telling me, quite convincingly, that it wasn't possible to figure out what was in my System Data! That's part of why I'm writing this post: I think it'll be helpful to have the info out there, as it seems iOS bugs that use up a bunch of System Data are somewhat common**
 
 ### How to do it:
+**Edit:** I found another (maybe easier?) way to generate these logs in [this forum post](https://forums.macrumors.com/threads/system-data-overflow-bug-storage-full-with-170gb-of-undeletable-data.2473648/?post=34364881#post-34364881). I tried it and it works: I was able to generate the `FilesystemMeta` file and airdrop it to my computer.
+
+The method I originally followed:
 1. Go to the [Apple Developer Profiles and Logs page](https://developer.apple.com/feedback-assistant/profiles-and-logs/?name=disk). It might want you to log in with your Apple account, and maybe make you accept some terms and conditions. You do NOT need a special developer account, or pay $99 a year. Any Apple account should work.
 2. Search for "Disk Space Diagnostics (FSMetadata)", there should be a row for iOS/iPadOS and a row for WatchOS. I have only tried this on iOS.
 3. Open the instructions! This will explain how to download the profile to your iPhone (I downloaded it on my Mac and then airdropped it to my phone, but you can also download it directly on your phone)
